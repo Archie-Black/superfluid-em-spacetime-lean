@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superfluid EM–Spacetime — Lean 4.37.1 Peer-Review Package</title>
+<style>
+:root{--bg:#070b14;--card:#0e1526;--line:#23304d;--fg:#e6ecf7;--mut:#9fb0cc;--ok:#3ddc97;--bad:#ff6b6b;--open:#f5c451;--acc:#6cb6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main,footer{max-width:1180px;margin:0 auto;padding:24px}
+header{padding-top:40px}h1{font-size:2rem;margin:0 0 6px}h2{margin-top:40px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sub{color:var(--mut)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.kv b{display:block;color:var(--mut);font-weight:500;font-size:.85rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{color:#cfe3ff;overflow-wrap:anywhere}
+pre{background:#05080f;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.open{color:var(--open)}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--mut);font-size:.9rem;margin-top:6px}
+a{color:var(--acc)}.dl a{display:inline-block;margin:4px 10px 4px 0;padding:6px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card)}
+</style>
+</head>
+<body>
+<header>
+<h1>Superfluid EM–Spacetime</h1>
+<div class="sub">Lean 4.37.1 machine-checked audit of the mathematical core · John Robitaille · OS V01D Research · preprint v1.0.0 · 22 December 2026</div>
+</header>
+<main>
+<section class="card">
+<p>This page accompanies a formalization, in Lean 4.37.1 using only the Lean core library and exact rational arithmetic, of the mathematical core of the superfluid electromagnetism–spacetime framework. Lean certifies exact algebraic identities, inequalities and counterexamples. It does <strong>not</strong> decide whether the physical universe is such a condensate; that is an empirical question, listed as open below.</p>
+<div class="grid">
+<div class="kv"><b>Lean version</b>4.37.1 (commit 6be762c4573d), <code>--threads=1</code></div>
+<div class="kv"><b>Theorems / lemmas</b>42 · compile exit code 0</div>
+<div class="kv"><b>Placeholders</b><span class="ok">0 sorry · 0 admit · 0 custom axioms</span></div>
+<div class="kv"><b>Axiom audit</b>only propext, Classical.choice, Quot.sound</div>
+</div>
+<p><b>SHA-256 (SuperfluidEMSpacetime.lean):</b> <code>15e1703ffac0fe088c105213c963b38a9cc27f4b0b6a04d70de045871bb2df90</code></p>
+<p><b>Hector CausalTruthLedger:</b> seq 12 · tier formal_prover · verifier lean4-v4.37.1 · chain 12/12 intact · 12/12 ML-DSA-65 signatures verified</p>
+</section>
+
+<h2>Downloads</h2>
+<div class="dl">
+<a href="SuperfluidEMSpacetime.lean" download>Lean proof (.lean)</a>
+<a href="VERIFIED_RECEIPT.json" download>Verification receipt (.json)</a>
+<a href="superfluid_em_spacetime_preprint.pdf" download>Preprint (PDF)</a>
+<a href="superfluid_em_spacetime.py" download>SymPy audit (.py)</a>
+<a href="test_superfluid_em_spacetime.py" download>Tests (.py)</a>
+<a href="SHA256SUMS" download>SHA256SUMS</a>
+<a href="README_PEER_REVIEW.md">Bundle README</a>
+</div>
+
+<h2>What is proved, ruled out, and open</h2>
+<table>
+<thead><tr><th>Status</th><th>Statement</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td class="ok">Proved (Lean)</td><td>Relativistic P(X) causality: X&gt;0, P<sub>X</sub>&gt;0, P<sub>XX</sub>≥0 ⇒ 0 &lt; c<sub>s</sub>² ≤ 1; canonical P=X ⇒ c<sub>s</sub>²=1; Xⁿ ⇒ c<sub>s</sub>² = 1/(2n−1)</td><td><code>sound_speed_causality</code>, <code>sound_speed_canonical</code>, <code>sound_speed_power_law</code></td></tr>
+<tr><td class="ok">Proved (Lean)</td><td>Acoustic metric: inverse identity (16 entries), det G = −ρ⁴/c<sub>s</sub>² &lt; 0, horizon G₀₀=0 ⇔ v² = c<sub>s</sub>²</td><td><code>acoustic_inverse</code>, <code>acoustic_determinant</code>, <code>acoustic_lorentzian</code>, <code>acoustic_horizon</code></td></tr>
+<tr><td class="ok">Proved (Lean)</td><td>5D Kaluza–Klein (<em>diagonal</em> 4D metric): inverse (25 entries), det g₅ = φ² d₀d₁d₂d₃</td><td><code>kk5_inverse</code>, <code>kk5_determinant</code></td></tr>
+<tr><td class="ok">Proved (Lean)</td><td>Maxwell Bianchi identity; SU(2) Yang–Mills Bianchi identity via Jacobi; g=0 reduces to Abelian Maxwell</td><td><code>maxwell_bianchi</code>, <code>su2_jacobi</code>, <code>yang_mills_bianchi</code>, <code>yang_mills_abelian_limit</code></td></tr>
+<tr><td class="ok">Proved (Lean)</td><td>Painlevé–Gullstrand ↔ Schwarzschild with dt<sub>PG</sub> = dt<sub>S</sub> + u/(f·c) dr; PPN Δφ(γ=1) = 2 Δφ(γ=0); 1.7512″ = 2 × 0.8756″</td><td><code>pg_schwarzschild_equivalence</code>, <code>pg_schwarzschild_cleared</code>, <code>ppn_gr_twice_newtonian</code>, <code>solar_limb_deflection_ratio</code></td></tr>
+<tr><td class="ok">Proved (Lean)</td><td>Volovik Weyl dispersion H(k)² = |k|² I₂; Witten 4+4+2+1 = 11; 5 = 2+2+1</td><td><code>weyl_dispersion</code>, <code>witten_11d</code>, <code>kk5_graviton_dof</code></td></tr>
+<tr><td class="bad">Ruled out (Lean)</td><td>Bogoliubov UV branch is superluminal: ω² &gt; c<sub>s</sub>²k² for c<sub>s</sub>, ξ, k &gt; 0</td><td><code>bogoliubov_superluminal</code></td></tr>
+<tr><td class="bad">Ruled out (Lean)</td><td>Unhidden CMB preferred frame: β² &gt; 10⁻⁶ = 10¹¹·10⁻¹⁷, ratio &gt; 10¹¹</td><td><code>cmb_beta_sq_gt</code>, <code>cmb_exceeds_cavity_bound</code>, <code>cmb_ratio_gt_1e11</code></td></tr>
+<tr><td class="bad">Ruled out (Lean)</td><td>PG shift written without the 1/c factor (counterexample, residual 3/4 at c=2)</td><td><code>pg_shift_requires_inverse_c</code></td></tr>
+<tr><td class="bad">Ruled out (Lean)</td><td>Constant-c<sub>s</sub> steady PG inflow: ρ²r³ = C²/(2GM), i.e. ρ ∝ r^(−3/2), non-constant conformal factor</td><td><code>pg_continuity_conformal_scaling</code></td></tr>
+<tr><td class="bad">Ruled out (Lean, count only)</td><td>Single U(1) generator count 1 &lt; 8+3+1 = 12</td><td><code>single_u1_insufficient</code>, <code>sm_gauge_boson_count</code></td></tr>
+<tr><td class="bad">Ruled out (prior audit, not Lean)</td><td>Weinberg–Witten 4D scalar condensate → massless spin-2 obstruction</td><td>Earlier analytic/SymPy audit; not formalized in Lean</td></tr>
+<tr><td class="open">Open</td><td>UV healing-length window ξ ∈ [1.62×10⁻³⁵ m, 1.75×10⁻²⁷ m]; CTA / IceCube-Gen2 dispersion</td><td>Experiment</td></tr>
+<tr><td class="open">Open</td><td>Galactic superfluid dark-matter lensing signatures</td><td>Observation</td></tr>
+<tr><td class="open">Open</td><td>Cosmological constant cancellation; fermion masses and 3-generation Yukawa hierarchy</td><td>Open theory</td></tr>
+<tr><td class="open">Open</td><td>Whether the universe physically is this condensate</td><td>Experiment</td></tr>
+</tbody>
+</table>
+
+<h2>Scope notes</h2>
+<ul>
+<li>Mathematical theorems only; the physical reality of the condensate is not decided by Lean.</li>
+<li>The 5D KK inverse/determinant are proved for a diagonal 4D metric diag(d₀..d₃).</li>
+<li>The PG shift is proved with the dimensionally consistent factor 1/c: dt<sub>PG</sub> = dt<sub>S</sub> + u/(f·c) dr; the literal shift without 1/c is refuted by <code>pg_shift_requires_inverse_c</code>.</li>
+<li>The CMB chain is proved as β² &gt; 10⁻⁶ = 10¹¹·10⁻¹⁷ and β²/10⁻¹⁷ &gt; 10¹¹ (the two middle quantities are equal, so a strict inequality between them would be false).</li>
+<li>The Weinberg–Witten no-go is not formalized in Lean; <code>single_u1_insufficient</code> is a generator-count statement (1 &lt; 12).</li>
+</ul>
+
+<h2>All 42 theorems and lemmas</h2>
+<div class="card" id="theorems"><code>1. sq_pos_of_ne · 2. energy_density_def · 3. canonical_PX_derivative · 4. sound_denominator_pos · 5. sound_speed_pos · 6. sound_speed_le_one · 7. sound_speed_causality · 8. sound_speed_canonical · 9. pow_shift · 10. pow_ne_zero_rat · 11. sound_speed_power_law · 12. fin4 · 13. acoustic_inverse · 14. acoustic_determinant · 15. acoustic_lorentzian · 16. acoustic_horizon · 17. fin5 · 18. kk5_inverse · 19. kk5_determinant · 20. maxwell_bianchi · 21. fin3 · 22. su2_jacobi · 23. eps_antisymm · 24. yang_mills_bianchi · 25. yang_mills_abelian_limit · 26. yang_mills_abelian_derivative · 27. pg_schwarzschild_equivalence · 28. pg_shift_requires_inverse_c · 29. pg_schwarzschild_cleared · 30. ppn_gr_twice_newtonian · 31. solar_limb_deflection_ratio · 32. weyl_dispersion · 33. kk5_graviton_dof · 34. witten_internal_dim · 35. witten_11d · 36. sm_gauge_boson_count · 37. single_u1_insufficient · 38. bogoliubov_superluminal · 39. cmb_beta_sq_gt · 40. cmb_exceeds_cavity_bound · 41. cmb_ratio_gt_1e11 · 42. pg_continuity_conformal_scaling</code></div>
+
+<h2>Figures</h2>
+<figure><a href="superfluid_em_lean_peer_review.png"><img src="superfluid_em_lean_peer_review.png" alt="Lean 4.37.1 peer-review audit graphic" loading="lazy"></a><figcaption>Figure 1. Lean 4.37.1 peer-review audit: proved, ruled out, and not proved by Lean.</figcaption></figure>
+<figure><a href="superfluid_em_proves_disproves.png"><img src="superfluid_em_proves_disproves.png" alt="Symbolic scorecard of proved, ruled-out and testable claims" loading="lazy"></a><figcaption>Figure 2. Earlier symbolic scorecard. Items marked “SymPy verified” belong to the symbolic audit and are Lean-checked only where listed above.</figcaption></figure>
+<figure><a href="superfluid_em_spacetime_audit.png"><img src="superfluid_em_spacetime_audit.png" alt="First-principles physics audit plots" loading="lazy"></a><figcaption>Figure 3. First-principles physics audit: Bogoliubov dispersion, acoustic horizon and PG light cones, solar light bending, void-dual vortex complement.</figcaption></figure>
+
+<h2>Reproduce</h2>
+<pre>elan toolchain install leanprover/lean4:v4.37.1
+lean --version                      # Lean (version 4.37.1, ...)
+lean --threads=1 SuperfluidEMSpacetime.lean; echo "exit=$?"
+sha256sum -c SHA256SUMS
+pip install numpy sympy pytest
+PYTHONPATH=. python -m pytest -q test_superfluid_em_spacetime.py</pre>
+
+<h2>Peer review</h2>
+<p>Comments, objections and independent reproductions are welcome in the repository's Issues and Discussions.</p>
+</main>
+<footer class="sub">© 2026 John Robitaille / OS V01D Research · Text, figures and Lean source: CC-BY-4.0 · Python audit: MIT</footer>
+</body>
+</html>

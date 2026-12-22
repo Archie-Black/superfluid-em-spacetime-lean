@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization or audit bundle, please cite it as below."
+title: "Superfluid EM–Spacetime: Lean 4.37.1 Formalization and Audit Bundle"
+version: 1.0.0
+date-released: 2026-12-22
+authors:
+  - family-names: Robitaille
+    given-names: John
+    affiliation: OS V01D Research
+license: CC-BY-4.0
+keywords:
+  - Lean 4
+  - formal verification
+  - superfluid vacuum
+  - analogue gravity
+  - peer review
+abstract: >-
+  Machine-checked Lean 4.37.1 formalization (core library only, exact rational
+  arithmetic) of the mathematical core of the superfluid electromagnetism-spacetime
+  framework: 42 theorems and lemmas, zero sorry/admit, no custom axioms, with the
+  verification receipt, SymPy audit program, tests and three audited figures.

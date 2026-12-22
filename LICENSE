@@ -1,0 +1,12 @@
+Licensing
+=========
+
+Text, figures, the Lean formalization and the verification receipt:
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Python audit program and tests:
+MIT License
+https://opensource.org/licenses/MIT
+
+Copyright (c) 2026 John Robitaille / OS V01D Research

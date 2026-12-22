@@ -1,0 +1,58 @@
+name: Verify Lean 4.37.1 (zero sorry)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.37.1 via elan
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+
+      - name: Check Lean version and pinned SHA-256
+        run: |
+          lean --version
+          lean --version | grep -F "version 4.37.1"
+          echo "15e1703ffac0fe088c105213c963b38a9cc27f4b0b6a04d70de045871bb2df90  SuperfluidEMSpacetime.lean" | sha256sum -c -
+
+      - name: Compile SuperfluidEMSpacetime.lean (single-threaded)
+        run: |
+          lean --threads=1 SuperfluidEMSpacetime.lean
+          echo "compile exit=0"
+
+      - name: Scan for sorry / admit / axiom
+        run: |
+          n=$(grep -cE '\b(sorry|admit)\b' SuperfluidEMSpacetime.lean || true)
+          a=$(grep -cE '^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?axiom\b' SuperfluidEMSpacetime.lean || true)
+          t=$(grep -cE '^[[:space:]]*(theorem|lemma)\b' SuperfluidEMSpacetime.lean || true)
+          echo "sorry/admit=$n axiom_decls=$a theorems_and_lemmas=$t"
+          test "$n" -eq 0 && test "$a" -eq 0 && test "$t" -eq 42
+
+      - name: Axiom audit (#print axioms)
+        run: |
+          for th in $(grep -oE '^[[:space:]]*(theorem|lemma)[[:space:]]+[A-Za-z0-9_]+' SuperfluidEMSpacetime.lean | awk '{print $2}'); do echo "#print axioms $th"; done > axioms_audit.lean
+          cat SuperfluidEMSpacetime.lean axioms_audit.lean > /tmp/audit.lean
+          lean --threads=1 /tmp/audit.lean | tee axioms_out.txt
+          if grep -E "depends on axioms" axioms_out.txt | grep -vE "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]"; then
+            echo "unexpected axiom found"; exit 1
+          fi
+          echo "axiom audit: only propext, Classical.choice, Quot.sound (or none)"
+
+      - name: SymPy audit tests
+        run: |
+          python -m pip install --quiet numpy sympy pytest
+          PYTHONPATH=. python -m pytest -q test_superfluid_em_spacetime.py
+
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS

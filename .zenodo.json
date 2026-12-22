@@ -1,0 +1,25 @@
+{
+  "title": "Superfluid EM–Spacetime: Lean 4.37.1 Formalization and Audit Bundle",
+  "description": "<p>Machine-checked Lean 4.37.1 formalization (core library only, exact rational arithmetic) of the mathematical core of the superfluid electromagnetism–spacetime framework: 42 theorems/lemmas, zero sorry/admit, no custom axioms. Includes the verification receipt, SymPy audit program and tests, and three audited figures. Lean certifies exact algebraic identities, inequalities and counterexamples only; it does not decide whether the physical universe is such a condensate.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Robitaille, John",
+      "affiliation": "OS V01D Research"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "superfluid vacuum",
+    "analogue gravity",
+    "acoustic metric",
+    "Kaluza-Klein",
+    "Yang-Mills",
+    "Painlevé-Gullstrand",
+    "peer review"
+  ],
+  "version": "1.0.0"
+}

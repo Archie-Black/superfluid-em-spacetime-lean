@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\emergencystretch=3em
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{./}{paper/}}
+
+\title{Superfluid Electromagnetism--Spacetime:\\
+A Lean 4.37.1 Machine-Checked Audit of the Mathematical Core}
+\author{John Robitaille\\ \small OS V01D Research}
+\date{22 December 2026 \quad (preprint v1.0.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a machine-checked formalization, written in Lean~4.37.1 using only the Lean core library (no Mathlib) and exact rational arithmetic, of the mathematical core of a framework in which electromagnetism and spacetime geometry are modelled as excitations and flow of a composite superfluid vacuum. The formalization contains 42 theorems and lemmas, compiles with exit code 0, and contains no \texttt{sorry}, no \texttt{admit} and no custom axioms; \texttt{\#print axioms} reports only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and five natural-number dimension theorems depend on no axioms. The SHA-256 of \texttt{SuperfluidEMSpacetime.lean} is \texttt{15e1703ffac0fe088c105213c963b38a9cc27f4b0b6a04d70de045871bb2df90}. Lean certifies exact algebraic identities, inequalities and counterexamples. It does \emph{not} decide whether the physical universe is such a condensate; that remains an empirical question. We state explicitly what is proved, what is ruled out, which claim belongs only to an earlier symbolic (SymPy) audit, and which questions are open.
+\end{abstract}
+
+\section{Scope and verification}
+The bundle contains the Lean source, a verification receipt (\texttt{VERIFIED\_\allowbreak RECEIPT.json}), the earlier SymPy audit program and its pytest suite (9 tests), and three audited figures. The receipt records the Hector CausalTruthLedger entry (sequence 12, tier \texttt{formal\_\allowbreak prover}, verifier \texttt{lean4-v4.37.1}); the ledger chain was intact (12/12) and all 12 ML-DSA-65 signatures verified at the time of recording.
+
+\paragraph{Scope notes.}
+\begin{enumerate}
+\item Mathematical theorems only; the physical reality of the condensate is not decided by Lean.
+\item The 5D Kaluza--Klein inverse and determinant are proved for a \emph{diagonal} 4D metric $\mathrm{diag}(d_0,\dots,d_3)$.
+\item The Painlev\'e--Gullstrand (PG) shift is proved with the dimensionally consistent factor $1/c$: $dt_{\mathrm{PG}} = dt_{\mathrm{S}} + \frac{u}{f\,c}\,dr$; the literal shift without $1/c$ is refuted by a counterexample (residual $3/4$ at $c=2$).
+\item The CMB preferred-frame chain is proved as $\beta^2 > 10^{-6} = 10^{11}\cdot 10^{-17}$ and $\beta^2/10^{-17} > 10^{11}$. The statement ``$10^{-6} > 10^{11}\cdot10^{-17}$'' would be false as a strict inequality, since the two sides are equal.
+\item The Weinberg--Witten no-go is \emph{not} formalized in Lean; \texttt{single\_\allowbreak u1\_\allowbreak insufficient} is a generator-count statement ($1 < 12$).
+\end{enumerate}
+
+\section{Proved in Lean}
+\begin{itemize}
+\item \textbf{Relativistic $P(X)$ sound speed and causality.} For $X>0$, $P_X>0$, $P_{XX}\ge 0$: $0 < c_s^2 \le 1$; canonical $P=X$ gives $c_s^2=1$; power laws $X^n$ give $c_s^2 = 1/(2n-1)$ (\texttt{sound\_\allowbreak speed\_\allowbreak causality}, \texttt{sound\_\allowbreak speed\_\allowbreak canonical}, \texttt{sound\_\allowbreak speed\_\allowbreak power\_\allowbreak law}).
+\item \textbf{Acoustic metric.} Inverse identity (16 entries), $\det G = -\rho^4/c_s^2 < 0$, horizon $G_{00}=0 \Leftrightarrow v^2 = c_s^2$ (\texttt{acoustic\_\allowbreak inverse}, \texttt{acoustic\_\allowbreak determinant}, \texttt{acoustic\_\allowbreak lorentzian}, \texttt{acoustic\_\allowbreak horizon}).
+\item \textbf{5D Kaluza--Klein (diagonal 4D metric).} Inverse (25 entries) and $\det g_5 = \varphi^2 d_0 d_1 d_2 d_3$ (\texttt{kk5\_\allowbreak inverse}, \texttt{kk5\_\allowbreak determinant}).
+\item \textbf{Bianchi identities.} Maxwell; SU(2) Yang--Mills via the Jacobi identity; $g=0$ reduces to Abelian Maxwell (\texttt{maxwell\_\allowbreak bianchi}, \texttt{su2\_\allowbreak jacobi}, \texttt{yang\_\allowbreak mills\_\allowbreak bianchi}, \texttt{yang\_\allowbreak mills\_\allowbreak abelian\_\allowbreak limit}).
+\item \textbf{PG $\leftrightarrow$ Schwarzschild and PPN.} Equivalence with $dt_{\mathrm{PG}} = dt_{\mathrm{S}} + u/(f\,c)\,dr$; $\Delta\phi(\gamma=1) = 2\,\Delta\phi(\gamma=0)$; $1.7512'' = 2\times 0.8756''$ (\texttt{pg\_\allowbreak schwarzschild\_\allowbreak equivalence}, \texttt{pg\_\allowbreak schwarzschild\_\allowbreak cleared}, \texttt{ppn\_\allowbreak gr\_\allowbreak twice\_\allowbreak newtonian}, \texttt{solar\_\allowbreak limb\_\allowbreak deflection\_\allowbreak ratio}).
+\item \textbf{Weyl dispersion and dimensions.} $H(k)^2 = |k|^2 I_2$; Witten $4+4+2+1=11$; $5 = 2+2+1$ (\texttt{weyl\_\allowbreak dispersion}, \texttt{witten\_\allowbreak 11d}, \texttt{kk5\_\allowbreak graviton\_\allowbreak dof}).
+\end{itemize}
+
+\section{Ruled out in Lean}
+\begin{itemize}
+\item \textbf{Bogoliubov UV branch is superluminal:} $\omega^2 > c_s^2 k^2$ for $c_s,\xi,k>0$ (\texttt{bogoliubov\_\allowbreak superluminal}).
+\item \textbf{Unhidden CMB preferred rest frame:} the $\beta^2$ chain above exceeds cavity bounds by more than $10^{11}$ (\texttt{cmb\_\allowbreak beta\_\allowbreak sq\_\allowbreak gt}, \texttt{cmb\_\allowbreak exceeds\_\allowbreak cavity\_\allowbreak bound}, \texttt{cmb\_\allowbreak ratio\_\allowbreak gt\_\allowbreak 1e11}).
+\item \textbf{PG shift missing the $1/c$ factor} (\texttt{pg\_\allowbreak shift\_\allowbreak requires\_\allowbreak inverse\_\allowbreak c}).
+\item \textbf{Constant-$c_s$ steady PG inflow for general-relativistic bodies:} $\rho^2 r^3 = C^2/(2GM)$, so $\rho \propto r^{-3/2}$, a non-constant conformal factor (\texttt{pg\_\allowbreak continuity\_\allowbreak conformal\_\allowbreak scaling}).
+\item \textbf{Single U(1) phase as the full Standard Model (count only):} $1 < 8+3+1 = 12$ (\texttt{single\_\allowbreak u1\_\allowbreak insufficient}, \texttt{sm\_\allowbreak gauge\_\allowbreak boson\_\allowbreak count}).
+\end{itemize}
+
+\section{Prior audit, not formalized in Lean}
+The Weinberg--Witten obstruction---a 4D flat-space scalar condensate cannot yield a massless spin-2 graviton carried by a Lorentz-covariant conserved $T^{\mu\nu}$ of pure spin 2---was ruled out by the earlier analytic/SymPy audit. It is reported here as a prior result, not as a Lean theorem.
+
+\section{Open questions}
+\begin{itemize}
+\item UV healing-length window $\xi \in [1.62\times 10^{-35}\,\mathrm{m},\, 1.75\times 10^{-27}\,\mathrm{m}]$; Lorentz-violation dispersion searches (CTA, IceCube-Gen2).
+\item Galactic superfluid dark-matter lensing signatures.
+\item Cosmological-constant cancellation; fermion masses and the three-generation Yukawa hierarchy.
+\item Whether the universe physically is this condensate.
+\end{itemize}
+
+\section{Theorem inventory (42)}
+\begin{longtable}{rl@{\qquad}rl}
+\toprule
+\# & Theorem / lemma & \# & Theorem / lemma \\
+\midrule
+\endhead
+1 & \texttt{sq\_\allowbreak pos\_\allowbreak of\_\allowbreak ne} & 22 & \texttt{su2\_\allowbreak jacobi} \\
+2 & \texttt{energy\_\allowbreak density\_\allowbreak def} & 23 & \texttt{eps\_\allowbreak antisymm} \\
+3 & \texttt{canonical\_\allowbreak PX\_\allowbreak derivative} & 24 & \texttt{yang\_\allowbreak mills\_\allowbreak bianchi} \\
+4 & \texttt{sound\_\allowbreak denominator\_\allowbreak pos} & 25 & \texttt{yang\_\allowbreak mills\_\allowbreak abelian\_\allowbreak limit} \\
+5 & \texttt{sound\_\allowbreak speed\_\allowbreak pos} & 26 & \texttt{yang\_\allowbreak mills\_\allowbreak abelian\_\allowbreak derivative} \\
+6 & \texttt{sound\_\allowbreak speed\_\allowbreak le\_\allowbreak one} & 27 & \texttt{pg\_\allowbreak schwarzschild\_\allowbreak equivalence} \\
+7 & \texttt{sound\_\allowbreak speed\_\allowbreak causality} & 28 & \texttt{pg\_\allowbreak shift\_\allowbreak requires\_\allowbreak inverse\_\allowbreak c} \\
+8 & \texttt{sound\_\allowbreak speed\_\allowbreak canonical} & 29 & \texttt{pg\_\allowbreak schwarzschild\_\allowbreak cleared} \\
+9 & \texttt{pow\_\allowbreak shift} & 30 & \texttt{ppn\_\allowbreak gr\_\allowbreak twice\_\allowbreak newtonian} \\
+10 & \texttt{pow\_\allowbreak ne\_\allowbreak zero\_\allowbreak rat} & 31 & \texttt{solar\_\allowbreak limb\_\allowbreak deflection\_\allowbreak ratio} \\
+11 & \texttt{sound\_\allowbreak speed\_\allowbreak power\_\allowbreak law} & 32 & \texttt{weyl\_\allowbreak dispersion} \\
+12 & \texttt{fin4} & 33 & \texttt{kk5\_\allowbreak graviton\_\allowbreak dof} \\
+13 & \texttt{acoustic\_\allowbreak inverse} & 34 & \texttt{witten\_\allowbreak internal\_\allowbreak dim} \\
+14 & \texttt{acoustic\_\allowbreak determinant} & 35 & \texttt{witten\_\allowbreak 11d} \\
+15 & \texttt{acoustic\_\allowbreak lorentzian} & 36 & \texttt{sm\_\allowbreak gauge\_\allowbreak boson\_\allowbreak count} \\
+16 & \texttt{acoustic\_\allowbreak horizon} & 37 & \texttt{single\_\allowbreak u1\_\allowbreak insufficient} \\
+17 & \texttt{fin5} & 38 & \texttt{bogoliubov\_\allowbreak superluminal} \\
+18 & \texttt{kk5\_\allowbreak inverse} & 39 & \texttt{cmb\_\allowbreak beta\_\allowbreak sq\_\allowbreak gt} \\
+19 & \texttt{kk5\_\allowbreak determinant} & 40 & \texttt{cmb\_\allowbreak exceeds\_\allowbreak cavity\_\allowbreak bound} \\
+20 & \texttt{maxwell\_\allowbreak bianchi} & 41 & \texttt{cmb\_\allowbreak ratio\_\allowbreak gt\_\allowbreak 1e11} \\
+21 & \texttt{fin3} & 42 & \texttt{pg\_\allowbreak continuity\_\allowbreak conformal\_\allowbreak scaling} \\
+\bottomrule
+\end{longtable}
+
+\section{Reproduction}
+\begin{verbatim}
+elan toolchain install leanprover/lean4:v4.37.1
+lean --version                      # Lean (version 4.37.1, ...)
+lean --threads=1 SuperfluidEMSpacetime.lean; echo "exit=$?"
+sha256sum -c SHA256SUMS
+pip install numpy sympy pytest
+PYTHONPATH=. python -m pytest -q test_superfluid_em_spacetime.py
+\end{verbatim}
+The repository directory \texttt{hector\_\allowbreak rns/} is a minimal shim so that the test import \texttt{from hector\_\allowbreak rns import superfluid\_\allowbreak em\_\allowbreak spacetime} resolves; it contains a byte-identical copy of the audited module.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_lean_peer_review.png}
+\caption{Lean 4.37.1 peer-review audit: proved (left), ruled out (centre), and not proved by Lean (right), with file hash and axiom audit.}
+\end{figure}
+\clearpage
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_proves_disproves.png}
+\caption{Earlier symbolic scorecard of proved, ruled-out and testable claims. Items marked ``SymPy verified'' belong to the symbolic audit and are Lean-checked only where listed in Sections 2--3.}
+\end{figure}
+\clearpage
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_spacetime_audit.png}
+\caption{First-principles physics audit: Bogoliubov UV dispersion versus Lorentz bounds, acoustic horizon and PG light cones, solar light bending with the PPN $\gamma=1$ constraint, and the void-dual vortex complement with flux quantization.}
+\end{figure}
+
+\end{document}
+ resolves; it contains a byte-identical copy of the audited module.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_lean_peer_review.png}
+\caption{Lean 4.37.1 peer-review audit: proved (left), ruled out (centre), and not proved by Lean (right), with file hash and axiom audit.}
+\end{figure}
+\clearpage
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_proves_disproves.png}
+\caption{Earlier symbolic scorecard of proved, ruled-out and testable claims. Items marked ``SymPy verified'' belong to the symbolic audit and are Lean-checked only where listed in Sections 2--3.}
+\end{figure}
+\clearpage
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{superfluid_em_spacetime_audit.png}
+\caption{First-principles physics audit: Bogoliubov UV dispersion versus Lorentz bounds, acoustic horizon and PG light cones, solar light bending with the PPN $\gamma=1$ constraint, and the void-dual vortex complement with flux quantization.}
+\end{figure}
+
+\end{document}
